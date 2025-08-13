@@ -1,0 +1,867 @@
+:root {
+    /* Wellness Color Palette - All HSL values */
+    --background: hsl(47, 15%, 97%);
+    --foreground: hsl(156, 8%, 15%);
+    
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(156, 8%, 15%);
+    
+    /* Sage Green Primary - Calming and natural */
+    --primary: hsl(55, 100%, 32%);
+    --primary-foreground: hsl(0, 0%, 100%);
+    --primary-glow: hsl(55, 100%, 32%);
+    
+    /* Warm Neutral Secondary */
+    --secondary: hsl(47, 25%, 88%);
+    --secondary-foreground: hsl(156, 8%, 15%);
+    --gradient-hero: hsl(55, 100%, 32%);
+    
+    /* Soft Muted Tones */
+    --muted: hsl(47, 20%, 92%);
+    --muted-foreground: hsl(55, 100%, 32%);
+
+    /* Elegant Lavender Accent */
+    /* --accent: hsl(280, 25%, 85%);
+    --accent-foreground: hsl(156, 8%, 15%);
+    --accent-deep: hsl(280, 35%, 65%); */
+    
+    --border: hsl(47, 20%, 88%);
+    /* --radius: 0.75rem; */
+    
+    /* Custom Wellness Gradients */
+    /* --gradient-hero: linear-gradient(135deg, var(--primary), var(--primary-glow));
+    --gradient-peaceful: linear-gradient(180deg, var(--background), var(--accent));
+    --gradient-accent: linear-gradient(45deg, var(--accent), var(--accent-deep)); */
+    
+    /* Elegant Shadows */
+    --shadow-wellness: 0 10px 40px -15px hsla(156, 28%, 45%, 0.3);
+    --shadow-wellness: 0 10px 40px -15px hsl(55, 100%, 32%);
+    --shadow-glow: 0 0 50px hsla(156, 35%, 65%, 0.4);
+    --shadow-glow: 0 0 50px hsl(55, 100%, 32%);
+    --shadow-card: 0 4px 20px -8px hsla(156, 8%, 15%, 0.1);
+    --shadow-card: 0 4px 20px -8px hsl(55, 100%, 32%);
+    
+    /* Smooth Animations */
+    --transition-zen: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-gentle: all 0.3s ease-out;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--foreground);
+    background-color: var(--background);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Header */
+.header {
+    background: var(--gradient-hero);
+    box-shadow: var(--shadow-wellness);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav {
+    padding: 1rem 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-foreground);
+}
+
+.logo-circle {
+    width: 2rem;
+    height: 2rem;
+    background: var(--primary-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 1.125rem;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--primary-foreground);
+    text-decoration: none;
+    transition: var(--transition-zen);
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    font-weight: 900;
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--primary-foreground);
+    margin: 3px 0;
+    transition: var(--transition-gentle);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 10px;
+    display: flex;
+    background: url('img/stratching.jpg') center center/cover no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+.hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 60%;
+    padding: 1.5rem;
+    padding-top: 0;
+}
+
+.hero-text {
+    max-width: 4rem;
+    margin: 0 auto;
+    color: white;
+    text-align: left;
+}
+
+.hero-text h1 {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-highlight {
+    display: block;
+    color: var(--primary-glow);
+}
+
+.hero-text p {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    margin-bottom: 2rem;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+    line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+    .hero-text {
+        max-width: 64rem;
+    }
+}
+
+/* Buttons */
+.btn {
+    padding: 0.875rem 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-zen);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover {
+    background: var(--primary-glow);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* Section Headers */
+.section-header {
+    margin-bottom: 4rem;
+    max-width: 48rem;
+}
+
+.section-header h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: bold;
+    color: var(--foreground);
+    margin-bottom: 1.5rem;
+}
+
+.section-header p {
+    font-size: 1.25rem;
+    color: var(--muted-foreground);
+    line-height: 1.8;
+}
+
+/* Voordelen Section */
+.voordelen {
+    padding: 5rem 0;
+    background: var(--background);
+}
+
+.voordelen-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.voordeel-card {
+    background: var(--card);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+    transition: var(--transition-zen);
+}
+
+.voordeel-card:hover {
+    box-shadow: var(--shadow-wellness);
+    transform: translateY(-4px);
+}
+
+.voordeel-card h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.voordeel-card p {
+    color: var(--muted-foreground);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+.voordeel-card ul {
+    list-style: none;
+}
+
+.voordeel-card li {
+    display: flex;
+    align-items: center;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+}
+
+.voordeel-card li::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--primary);
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* Oefeningen Section */
+.oefeningen {
+    padding: 5rem 0;
+    background: var(--gradient-peaceful);
+}
+
+.oefeningen-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.oefening-card {
+    background: var(--card);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+    transition: var(--transition-zen);
+}
+
+.oefening-card:hover {
+    box-shadow: var(--shadow-wellness);
+}
+
+.oefening-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.oefening-header h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.oefening-card > p {
+    color: var(--muted-foreground);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.oefening-meta {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.oefening-stappen h4 {
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 0.75rem;
+}
+
+.oefening-stappen ol {
+    counter-reset: step-counter;
+    list-style: none;
+}
+
+.oefening-stappen li {
+    display: flex;
+    align-items: flex-start;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+    counter-increment: step-counter;
+}
+
+.oefening-stappen li::before {
+    content: counter(step-counter);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-right: 0.75rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+/* Badges */
+.badge {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-green {
+    background-color: hsl(142, 76%, 90%);
+    color: hsl(142, 76%, 25%);
+}
+
+.badge-yellow {
+    background-color: hsl(48, 96%, 90%);
+    color: hsl(48, 96%, 25%);
+}
+
+.badge-red {
+    background-color: hsl(0, 84%, 90%);
+    color: hsl(0, 84%, 35%);
+}
+
+.badge-blue {
+    background-color: hsl(217, 91%, 90%);
+    color: hsl(217, 91%, 25%);
+}
+
+/* Tabellen Section */
+.tabellen {
+    padding: 5rem 0;
+    background: var(--background);
+}
+
+.tabellen-grid {
+    display: grid;
+    gap: 3rem;
+}
+
+.tabel-card {
+    background: var(--card);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+}
+
+.tabel-card h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Новая секция с карточками расписания и материалов */
+.tabellen-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+/* Контейнер с карточками расписания */
+.schema-cards {
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.schema-kaart {
+  background: #f9f9f9;
+  border: 1px solid hsl(0, 0%, 85%);
+  padding: 1.5rem 2rem;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.schema-kaart h3 {
+  margin-bottom: 0.5rem;
+  color: hsl(157, 29%, 26%);
+  font-size: 1.3rem;
+}
+
+.schema-kaart p {
+  margin: 0.2rem 0;
+  color: hsl(156, 8%, 35%);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.schema-kaart:hover {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  cursor: default;
+}
+
+/* Контейнер с карточками материалов */
+.materialen-cards {
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.materialen-cards > h3 {
+  margin-bottom: 1rem;
+  color: hsl(157, 29%, 26%);
+  font-size: 1.4rem;
+}
+
+.materiaal-kaart {
+  background: #e0f2f1;
+  color: hsl(157, 29%, 26%);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: background-color 0.3s ease;
+}
+
+.materiaal-kaart:hover {
+  background-color: hsl(157, 29%, 20%);
+  color: #fff;
+  cursor: default;
+}
+
+/* Info Section */
+.info {
+    padding: 5rem 0;
+}
+
+.info-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.info-text h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: bold;
+    color: var(--foreground);
+    margin-bottom: 2rem;
+}
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.text-content p {
+    font-size: 1.125rem;
+    color: var(--muted-foreground);
+    line-height: 1.8;
+}
+
+.info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.info-card {
+    background: var(--card);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+}
+
+.info-card h3 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.info-card > p {
+    color: var(--muted-foreground);
+    margin-bottom: 1.5rem;
+}
+
+.principes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.principe {
+    text-align: center;
+    padding: 1rem;
+    background: var(--accent);
+}
+
+.principe h4 {
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 0.5rem;
+}
+
+.principe p {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+.nederland-stats {
+    list-style: none;
+}
+
+.nederland-stats li {
+    display: flex;
+    align-items: center;
+    color: var(--muted-foreground);
+    margin-bottom: 0.75rem;
+}
+
+.nederland-stats li::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--primary);
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+}
+
+/* Footer */
+.footer {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+    display: grid;
+    gap: 3rem;
+}
+
+.footer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.footer-form input {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+}
+
+.footer-form input:focus {
+    border-color: #888;
+    outline: none;
+}
+
+.footer-form button {
+    padding: 0.6rem 0.8rem;
+    background-color: #000000;
+    color: #fff;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.footer-form button:hover {
+    background-color: hsl(55, 100%, 32%);;
+}
+
+
+@media (min-width: 768px) {
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-form {
+        flex-direction: column;
+    }
+}
+
+.footer-section h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.footer-section h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.footer-section p {
+    color: hsla(0, 0%, 100%, 0.8);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.contact-info p::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--primary-glow);
+    margin-right: 0.75rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: hsla(0, 0%, 100%, 0.8);
+    text-decoration: none;
+    transition: var(--transition-zen);
+}
+
+.footer-links a:hover {
+    color: var(--primary-glow);
+}
+
+.footer-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag {
+    background: hsla(156, 35%, 65%, 0.2);
+    color: var(--primary-foreground);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid hsla(0, 0%, 100%, 0.2);
+    margin-top: 3rem;
+    padding-top: 2rem;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: hsla(0, 0%, 100%, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-content {
+        width: 100%;
+    }
+
+    .tabellen-grid {
+        flex-direction: column;
+    }
+    .schema-cards,
+    .materialen-cards {
+        flex: 1 1 100%;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow-wellness);
+    }
+    
+    .nav-links.mobile-open {
+        display: flex;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    .voordelen-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .oefeningen-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .principes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus States for Accessibility */
+a:focus,
+button:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Animation on Scroll */
+@media (prefers-reduced-motion: no-preference) {
+    .voordeel-card,
+    .oefening-card,
+    .tabel-card,
+    .info-card {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .footer {
+        display: none;
+    }
+    
+    .hero {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+    
+    * {
+        color: black !important;
+        background: white !important;
+    }
+}
